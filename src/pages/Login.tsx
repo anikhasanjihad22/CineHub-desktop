@@ -1,5 +1,7 @@
 import {useState, type FormEvent} from 'react';
 import {supabase} from '../lib/supabase';
+import {signInWithProvider, signInWithTelegram, TELEGRAM_LOGIN_URL, type SocialProvider} from '../lib/social';
+import {SocialIcon} from '../components/Icons';
 
 export default function Login() {
   const [mode, setMode] = useState<'in' | 'up' | 'forgot'>('in');
@@ -8,6 +10,17 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [note, setNote] = useState('');
+
+  const [socialBusy, setSocialBusy] = useState<string | null>(null);
+
+  const social = async (k: SocialProvider | 'telegram') => {
+    if (socialBusy) return;
+    setError(''); setNote(''); setSocialBusy(k);
+    try {
+      if (k === 'telegram') await signInWithTelegram(); else await signInWithProvider(k);
+    } catch (err) { setError(err instanceof Error ? err.message : 'Sign-in failed'); }
+    finally { setSocialBusy(null); }
+  };
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -54,6 +67,18 @@ export default function Login() {
         <button className="btn accent press" disabled={busy}>
           {busy ? <i className="btn-spin" /> : mode === 'in' ? 'Sign In' : mode === 'up' ? 'Sign Up' : 'Send link'}
         </button>
+        {mode !== 'forgot' && (
+          <>
+            <div className="or"><span>or continue with</span></div>
+            <div className="social">
+              {(['google', ...(TELEGRAM_LOGIN_URL ? ['telegram'] : [])] as Array<SocialProvider | 'telegram'>).map(k => (
+                <button key={k} type="button" disabled={!!socialBusy} className={`sbtn ${k} press${socialBusy === k ? ' loading' : ''}`} onClick={() => social(k)} title={`Continue with ${k}`}>
+                  {socialBusy === k ? <i className="btn-spin dark" /> : <SocialIcon name={k} />}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
         <div style={{display: 'flex', justifyContent: 'space-between', marginTop: 18, flexWrap: 'wrap', gap: 8}}>
           {mode === 'in' ? (
             <>

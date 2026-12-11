@@ -1,0 +1,36 @@
+[package]
+name = "cinehub-desktop"
+version = "1.1.0"
+description = "CineHub desktop"
+edition = "2021"
+
+[lib]
+name = "cinehub_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+# Same method as Vega Desktop: "unsafe-headers" lets provider code send Referer / Origin / Cookie
+# (the webview fetch spec forbids them, so without this flag they are silently dropped).
+tauri-plugin-http = { version = "2", features = ["unsafe-headers", "gzip", "brotli", "deflate"] }
+tauri-plugin-fs = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-window-state = "2"
+tauri-plugin-single-instance = "2"
+
+# Local media proxy (see src/stream_proxy.rs)
+axum = "0.8"
+tokio = { version = "1", features = ["net", "rt-multi-thread", "macros", "sync"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
+futures-util = "0.3"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["net", "rt-multi-thread", "macros", "sync", "io-util", "time"] }
+
+[profile.release]
+lto = true
+opt-level = "s"
+strip = true
