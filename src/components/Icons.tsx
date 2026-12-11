@@ -13,13 +13,3 @@ export const IconVolume = () => (<svg {...p}><path d="M11 5 6 9H3v6h3l5 4z" /><p
 export const IconBookmark = ({on}: {on?: boolean}) => (<svg {...p} fill={on ? 'currentColor' : 'none'}><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" /></svg>);
 export const IconLive = () => (<svg {...p}><rect x="3" y="6" width="18" height="13" rx="3" /><path d="m8 2.5 4 3.5 4-3.5" /></svg>);
 export const IconDownload = () => (<svg {...p}><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14" /></svg>);
-
-const brand = {fill: 'currentColor', viewBox: '0 0 24 24'} as const;
-export const SocialIcon = ({name}: {name: string}) => {
-  switch (name) {
-    case 'google':
-      return (<svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.8-5.5 3.8a6.1 6.1 0 0 1 0-12.2c1.9 0 3.1.8 3.8 1.5l2.6-2.5A9.5 9.5 0 0 0 12 2.5a9.5 9.5 0 1 0 0 19c5.5 0 9.1-3.8 9.1-9.3 0-.6-.1-1.1-.2-1.6z" /></svg>);
-    default:
-      return (<svg {...brand}><path d="M21.400 4.300 2.900 11.500c-1.300.5-1.200 1.200-.2 1.500l4.700 1.500 1.800 5.600c.2.600.1.800.7.800.5 0 .7-.2 1-.5l2.300-2.300 4.800 3.600c.9.500 1.500.2 1.700-.8l3.100-14.900c.3-1.200-.5-1.800-1.400-1.400zM8.600 13.800l9.300-5.900c.4-.3.800-.1.500.2l-7.700 7.200-.3 3.200z" /></svg>);
-  }
-};

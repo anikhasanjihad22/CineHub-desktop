@@ -24,13 +24,13 @@ Needs Node 20+ and Rust (https://rustup.rs). On Linux also install the WebKitGTK
 
 ## Supabase
 
-The public (publishable) key of project `bqcttwgojanboncuqtqp` is built in (`src/lib/supabase.ts`).
+The public (publishable) key of project `brggwbhrdxozibqesbpu` is built in (`src/lib/supabase.ts`).
 To use another project: GitHub repo -> Settings -> Secrets and variables -> Actions -> **Variables** ->
 add `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY`, then run the workflow again
 (locally: copy `.env.example` to `.env`).
 
 **Never put the secret key (`sb_secret_...`) in this app or in GitHub.** Only the publishable key belongs here.
-Run `RUN_THIS_ONCE.sql` (Supabase SQL Editor) once: it creates the tables and the admin role.
+It is the same project as the phone app, so accounts, servers, and admin role are shared. Sign-in is by email and password only.
 
 ## What the Vega method adds (src-tauri)
 
